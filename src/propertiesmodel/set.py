@@ -1,7 +1,7 @@
 # This is a generated file.
 import json
 
-from typesbase import Hash, SetOperation
+from basetypes import Hash, SetOperation
 
 
 class PropertySet(Hash, SetOperation, set):
