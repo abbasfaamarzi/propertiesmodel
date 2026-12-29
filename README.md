@@ -1,6 +1,21 @@
 # propertiesmodel
 
-A Python utility library.
+[![PyPI](https://img.shields.io/pypi/v/propertiesmodel.svg)](https://pypi.org/project/propertiesmodel/)
+[![Python](https://img.shields.io/pypi/pyversions/propertiesmodel.svg)](https://pypi.org/project/propertiesmodel/)
+[![CI](https://github.com/abbasfaamarzi/propertiesmodel/actions/workflows/properties.yml/badge.svg?branch=main)](https://github.com/abbasfaamarzi/propertiesmodel/actions/workflows/properties.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+A fully typed Python utility library for **property-based models**, built on top of
+[`basetypes`](https://pypi.org/project/basetypes/).
+
+> ⚠️ توضیح یک‌خطی بالا را با هدف واقعی پروژه‌ات جایگزین کن.
+
+## Features
+
+- Fully type-annotated (ships `py.typed`) and passes `mypy --strict`.
+- Built on `basetypes` for ...
+- Supports Python 3.10 – 3.13.
+- No runtime dependencies beyond `basetypes`.
 
 ## Installation
 
@@ -8,12 +23,18 @@ A Python utility library.
 pip install propertiesmodel
 ```
 
+Requires Python 3.10 or newer.
+
 ## Quick start
 
 ```python
-import propertiesmodel as pkg
+import propertiesmodel
 
-print(pkg.__version__)
+print(propertiesmodel.__version__)
+
+# TODO: replace with a real example, e.g.:
+# from propertiesmodel import Model
+# model = Model(...)
 ```
 
 ## Development
@@ -21,25 +42,33 @@ print(pkg.__version__)
 ```bash
 git clone https://github.com/abbasfaamarzi/propertiesmodel.git
 cd propertiesmodel
+
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# Linux/macOS: source .venv/bin/activate
-pip install -e ".[dev]"
+# Windows:        .venv\Scripts\activate
+# Linux / macOS:  source .venv/bin/activate
+
+python -m pip install -e ".[dev]"
+
 python -m ruff check src tests
-python -m pytest
+python -m mypy src/propertiesmodel
+python -m pytest --cov=propertiesmodel --cov-report=term-missing
 ```
 
-## Publishing a new release
+## Releasing
+
+The package version is derived from Git tags by `setuptools-scm`; there is no
+hard-coded version to bump.
 
 ```bash
-git commit --allow-empty -m "chore(release): v0.1.0"
-git push origin main
 git tag v0.1.0
 git push origin v0.1.0
 ```
 
-The GitHub Actions workflow builds and publishes the package to PyPI via
-Trusted Publishing (OIDC). No API token is required.
+Pushing a `v*` tag triggers the `Properties` workflow, which:
+
+1. runs the test suite on Python 3.10–3.13,
+2. builds the wheel and sdist,
+3. publishes them to PyPI via Trusted Publishing (OIDC) — no API token needed.
 
 ## License
 

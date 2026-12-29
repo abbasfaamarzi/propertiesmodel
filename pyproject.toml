@@ -7,27 +7,39 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "propertiesmodel"
-description = "A Python utility library."
+description = "A Python utility library for property-based models and data validation."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "abbasfaramarzi", email = "abbasfaramarzi6868@gmail.com" },
 ]
-keywords = []
+keywords = [
+    "properties",
+    "model",
+    "validation",
+    "utility",
+    "python",
+]
 classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3 :: Only",
     "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
 ]
 
 dynamic = ["version"]
 
 dependencies = [
-    "basetypes",
+    "basetypes>=0.1.0",
 ]
 
 [project.optional-dependencies]
@@ -36,12 +48,15 @@ dev = [
     "pytest-cov>=5.0",
     "ruff>=0.6",
     "mypy>=1.11",
+    "build>=1.2",
+    "twine>=5.1",
 ]
 
 [project.urls]
 Homepage = "https://github.com/abbasfaamarzi/propertiesmodel"
 Repository = "https://github.com/abbasfaamarzi/propertiesmodel"
 "Bug Tracker" = "https://github.com/abbasfaamarzi/propertiesmodel/issues"
+Changelog = "https://github.com/abbasfaamarzi/propertiesmodel/releases"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
@@ -51,6 +66,9 @@ where = ["src"]
 include = ["propertiesmodel*"]
 exclude = ["tests*"]
 
+[tool.setuptools.package-data]
+propertiesmodel = ["py.typed"]
+
 [tool.setuptools_scm]
 version_file = "src/propertiesmodel/_version.py"
 fallback_version = "0.0.0"
@@ -58,11 +76,29 @@ local_scheme = "no-local-version"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra -q"
+addopts = "-ra -q --strict-markers"
+
+[tool.coverage.run]
+source = ["propertiesmodel"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
 
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM"]
+ignore = []
 
 [tool.mypy]
 python_version = "3.10"
