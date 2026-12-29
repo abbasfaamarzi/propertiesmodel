@@ -58,6 +58,9 @@ Repository = "https://github.com/abbasfaamarzi/propertiesmodel"
 "Bug Tracker" = "https://github.com/abbasfaamarzi/propertiesmodel/issues"
 Changelog = "https://github.com/abbasfaamarzi/propertiesmodel/releases"
 
+# ---------------------------------------------------------------------------
+# Packaging
+# ---------------------------------------------------------------------------
 [tool.setuptools]
 package-dir = { "" = "src" }
 
@@ -74,10 +77,21 @@ version_file = "src/propertiesmodel/_version.py"
 fallback_version = "0.0.0"
 local_scheme = "no-local-version"
 
+# ---------------------------------------------------------------------------
+# pytest
+# ---------------------------------------------------------------------------
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra -q --strict-markers"
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
 
+# ---------------------------------------------------------------------------
+# coverage
+# ---------------------------------------------------------------------------
 [tool.coverage.run]
 source = ["propertiesmodel"]
 branch = true
@@ -85,6 +99,7 @@ branch = true
 [tool.coverage.report]
 show_missing = true
 skip_covered = true
+precision = 2
 exclude_lines = [
     "pragma: no cover",
     "if TYPE_CHECKING:",
@@ -92,14 +107,49 @@ exclude_lines = [
     "if __name__ == .__main__.:",
 ]
 
+# ---------------------------------------------------------------------------
+# ruff
+# ---------------------------------------------------------------------------
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM"]
 ignore = []
 
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501", "B011"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+# ---------------------------------------------------------------------------
+# mypy
+# ---------------------------------------------------------------------------
 [tool.mypy]
 python_version = "3.10"
 strict = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+show_error_codes = true
+pretty = true
+
+# فایل‌های generated (dict.py / list.py / set.py) از genericهای بدون
+# type-argument ارث‌بری می‌کنند و متدهایشان هم type hint ندارند.
+# در حالت strict این‌ها خطا می‌دهند. برای اینکه strict برای بقیه‌ی
+# کد حفظ شود، این سه ماژول را مستثنا می‌کنیم.
+# (راه‌حل اصولی: افزودن type argument و type hint در خود فایل‌های
+# generated یا در قالبِ code generator.)
+[[tool.mypy.overrides]]
+module = [
+    "propertiesmodel.dict",
+    "propertiesmodel.list",
+    "propertiesmodel.set",
+]
+disallow_any_generics = false
+disallow_untyped_defs = false

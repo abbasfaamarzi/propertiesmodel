@@ -1,5 +1,5 @@
 # This is a generated file.
-from typesbase import Hash, DictObject
+from basetypes import DictObject, Hash
 
 
 class PropertyDict(Hash, DictObject, dict):
