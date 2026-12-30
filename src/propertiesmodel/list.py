@@ -1,4 +1,5 @@
 from basetypes import Hash, Iter
 
 
-class PropertyList(Hash, Iter, list):pass
+class PropertyList(Hash, Iter, list):
+    pass
