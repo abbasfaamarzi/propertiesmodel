@@ -1,14 +1,5 @@
 # propertiesmodel
 
-[![PyPI](https://img.shields.io/pypi/v/propertiesmodel.svg)](https://pypi.org/project/propertiesmodel/)
-[![Python](https://img.shields.io/pypi/pyversions/propertiesmodel.svg)](https://pypi.org/project/propertiesmodel/)
-[![CI](https://github.com/abbasfaamarzi/propertiesmodel/actions/workflows/properties.yml/badge.svg?branch=main)](https://github.com/abbasfaamarzi/propertiesmodel/actions/workflows/properties.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
-A fully typed Python utility library for **property-based models**, built on top of
-[`basetypes`](https://pypi.org/project/basetypes/).
-
-> ⚠️ توضیح یک‌خطی بالا را با هدف واقعی پروژه‌ات جایگزین کن.
 
 ## Features
 
