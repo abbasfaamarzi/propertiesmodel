@@ -153,3 +153,8 @@ module = [
 ]
 disallow_any_generics = false
 disallow_untyped_defs = false
+disallow_subclassing_any = false
+
+[[tool.mypy.overrides]]
+module = ["basetypes", "basetypes.*"]
+ignore_missing_imports = true
