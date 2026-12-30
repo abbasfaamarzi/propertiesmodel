@@ -33,3 +33,16 @@ Thumbs.db
 
 # setuptools-scm generated file
 src/*/_version.py
+
+executed_commands.json
+file_reader.json
+
+# Falcon runtime and local artifacts
+errors.json
+init.bat
+init_output.log
+swifthub/
+.venv/
+dist/
+build/
+*.egg-info/

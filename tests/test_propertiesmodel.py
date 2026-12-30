@@ -3,8 +3,8 @@
 Style: top-level test functions (matching tests/test_basetypes.py in basetypes).
 
 Run:
-    pytest tests/test_properties.py -v
-    python tests/test_properties.py
+    pytest tests/test_propertiesmodel.py -v
+    python tests/test_propertiesmodel.py
 """
 
 import pytest
@@ -55,7 +55,7 @@ def test_propertylist_inherits_iter():
         "current_index_value",
         "move_element",
         "set_current_index",
-        "both_end_of_the_lis",
+        "both_end_of_the_list",
     ):
         assert hasattr(p, attr), f"PropertyList missing {attr}"
 
@@ -177,19 +177,20 @@ def test_propertylist_move_element():
     assert p == ["beta", "gamma", "alpha", "delta"]
 
 
-def test_propertylist_move_current_value_to_index():
+def test_propertylist_move_current_to_index():
     p = PropertyList(SAMPLE_LIST)
     p.current_index = 0
-    p.move_current_value_to_index(2)
+    p.move_element(p.current_index, 2)
     assert p.index("alpha") == 2
 
 
-def test_propertylist_both_end_of_the_lis():
-    p = PropertyList(SAMPLE_LIST)
+def test_propertylist_both_end_of_the_list_single_element():
+    p = PropertyList(["only"])
     p.current_index = 0
-    assert not p.both_end_of_the_lis()
-    p.current_index = len(p) - 1
-    assert p.both_end_of_the_lis()
+    assert p.both_end_of_the_list()
+    p2 = PropertyList(SAMPLE_LIST)
+    p2.current_index = 0
+    assert not p2.both_end_of_the_list()
 
 
 def test_propertylist_standard_list_operations():
@@ -466,7 +467,7 @@ def test_all_types_have_hash_api():
 
 
 # ═══════════════════════════════════════════════════════════════
-# Entry point — python tests/test_properties.py
+# Entry point — python tests/test_propertiesmodel.py
 # ═══════════════════════════════════════════════════════════════
 
 

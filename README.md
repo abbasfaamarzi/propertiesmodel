@@ -8,12 +8,10 @@
 A fully typed Python utility library for **property-based models**, built on top of
 [`basetypes`](https://pypi.org/project/basetypes/).
 
-> ⚠️ توضیح یک‌خطی بالا را با هدف واقعی پروژه‌ات جایگزین کن.
-
 ## Features
 
 - Fully type-annotated (ships `py.typed`) and passes `mypy --strict`.
-- Built on `basetypes` for ...
+- Built on `basetypes` for deterministic SHA-256 hashing (`Hash`) and cursor-based navigation (`Iter`, `SetOperation`).
 - Supports Python 3.10 – 3.13.
 - No runtime dependencies beyond `basetypes`.
 
@@ -32,9 +30,20 @@ import propertiesmodel
 
 print(propertiesmodel.__version__)
 
-# TODO: replace with a real example, e.g.:
-# from propertiesmodel import Model
-# model = Model(...)
+from propertiesmodel import PropertyDict, PropertyList, PropertySet
+
+config = PropertyDict({"host": "localhost", "port": 8080})
+print(config.host)        # attribute access -> "localhost"
+print(config["port"])     # dict access -> 8080
+print(config.hasher())    # deterministic SHA-256 hex digest
+
+items = PropertyList(["alpha", "beta", "gamma"])
+items.current_index = 1
+print(items.next)         # "gamma"
+print(items.previous)     # "alpha"
+
+tags = PropertySet({"python", "django"})
+print(tags.union(PropertySet({"flask"})) == {"python", "django", "flask"})
 ```
 
 ## Development
